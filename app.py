@@ -509,7 +509,11 @@ if submitted:
     </div>
     """, unsafe_allow_html=True)
 
-    client = anthropic.Anthropic()
+    api_key = st.secrets.get("ANTHROPIC_API_KEY", None)
+    if not api_key:
+        st.error("⚠️ Липсва ANTHROPIC_API_KEY в Streamlit Secrets. Добави го в Settings → Secrets.")
+        st.stop()
+    client = anthropic.Anthropic(api_key=api_key)
     output_placeholder = st.empty()
 
     full_response = ""
